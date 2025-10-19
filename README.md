@@ -17,3 +17,12 @@
             protocol: STREAMABLE
             enabled: true
    ```
+4. Tool 작성
+   ```kotlin
+   //MyTool.kt
+   class MyTool {
+      private val weathers = arrayOf("Sunny","Rainy","Cloudy")
+      @Tool
+      fun getWeather(location:String) = weathers.random()
+   }
+   ```
