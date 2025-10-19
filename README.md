@@ -1,3 +1,9 @@
 1. Spring Initializr로 프로젝트 생성
    - Model Context Protocol Server
    - Spring Web
+2. Spring AI Version을 1.1.0-M1으로 변경
+   - 현재 1.0.3버전에서는 Streamable HTTP를 지원안함
+   ```kotlin
+   // build.gradle.kts
+   extra["springAiVersion"] = "1.1.0-M1"
+   ```
