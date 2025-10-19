@@ -1,3 +1,30 @@
+# 개요
+이 예제는 Spring AI의 Model Context Protocol(MCP) 기능을 활용하여 Claude AI에서 외부 툴(도구)을 호출하는 방법을 보여줍니다.
+
+# 핵심 기능
+MyTool.getWeather: 임의의 날씨 정보를 반환하는 도구 메서드
+McpConfig.myTools: MyTool을 ToolCallbackProvider로 등록
+# 실행 방법
+1. Spring Boot 애플리케이션 실행
+   ```bash
+   ./gradlew bootRun
+   ```
+2. Claude Desktop 애플리케이션 실행
+3. Claude Desktop 설정에서 MCP 서버 추가
+   ![이미지](https://ibb.co/G4FnDb9m)
+   ```json
+   {
+      "mcpServers": {
+         "spring-ai-mcp-weather": {
+            "command": "npx",
+            "args": ["-y", "mcp-remote", "http://localhost:8080/mcp", "--allow-http"]
+         }
+      }
+   }
+4. Claude Desktop 재시작
+5. Claude AI와 대화 시작
+   - 예: "오늘 서울의 날씨는 어때?"
+# 커밋 로그
 1. Spring Initializr로 프로젝트 생성
    - Model Context Protocol Server
    - Spring Web
