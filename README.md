@@ -26,3 +26,11 @@
       fun getWeather(location:String) = weathers.random()
    }
    ```
+5. Tool을 Bean으로 등록
+   ```kotlin
+   @Configuration
+   class McpConfig {
+       @Bean
+       fun myTools(): ToolCallbackProvider = MethodToolCallbackProvider.builder().toolObjects(MyTool()).build()
+   }
+   ```
