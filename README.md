@@ -7,3 +7,13 @@
    // build.gradle.kts
    extra["springAiVersion"] = "1.1.0-M1"
    ```
+3. application.yml 설정
+   ```yaml
+   #application.yml
+   spring:
+    ai:
+      mcp:
+         server:
+            protocol: STREAMABLE
+            enabled: true
+   ```
