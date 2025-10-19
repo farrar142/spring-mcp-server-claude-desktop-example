@@ -34,3 +34,17 @@
        fun myTools(): ToolCallbackProvider = MethodToolCallbackProvider.builder().toolObjects(MyTool()).build()
    }
    ```
+6. claude_desktop_config.json 수정
+   ![이미지](https://ibb.co/G4FnDb9m)
+   ```json
+   {
+      "mcpServers": {
+         "spring-ai-mcp-weather": {
+            "command": "npx",
+            "args": ["-y", "mcp-remote", "http://localhost:8080/mcp", "--allow-http"]
+         }
+      }
+   }
+   
+   ```
+7. SpringBoot 실행 후 Claude Desktop 재시작
